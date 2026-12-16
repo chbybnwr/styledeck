@@ -35,11 +35,7 @@ describe('typeof CreateAncestryHook', () => {
 
   it('accepts marker', () => {
     expectTypeOf<Parameters<CreateAncestryHook>>().toEqualTypeOf<
-      [
-        marker:
-          ReturnType<typeof defaultMarker> | ReturnType<typeof defineMarker>,
-        ...selectors: CSSSelector[],
-      ]
+      [marker: StyleXMarker, ...selectors: CSSSelector[]]
     >()
   })
 })
@@ -52,12 +48,11 @@ import { assertType } from 'vitest'
 import type { CreateAncestryHook } from './ancestry'
 import type { CSSHook } from '../types'
 import type { CSSSelector } from '../types'
-import type { defaultMarker } from '@stylexjs/stylex'
-import type { defineMarker } from '@stylexjs/stylex'
 import { descendant } from './ancestry'
 import { describe } from 'vitest'
 import { expectTypeOf } from 'vitest'
 import { it } from 'vitest'
 import { siblingAfter } from './ancestry'
 import { siblingBefore } from './ancestry'
+import type { StyleXMarker } from '@stylexjs/stylex'
 //

@@ -35,13 +35,12 @@ const siblingBefore: CreateAncestryHook = macro
  * @internal
  */
 type CreateAncestryHook = (
-  marker: ReturnType<typeof defaultMarker> | ReturnType<typeof defineMarker>,
+  marker: StyleXMarker,
   ...selectors: CSSSelector[]
 ) => CSSHook
 
 import type { CSSHook } from '../types'
 import type { CSSSelector } from '../types'
-import type { defaultMarker } from '@stylexjs/stylex'
-import type { defineMarker } from '@stylexjs/stylex'
 import { macro } from '../macros'
+import type { StyleXMarker } from '@stylexjs/stylex'
 //
