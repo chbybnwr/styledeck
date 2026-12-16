@@ -14,8 +14,13 @@ describe('typeof StyleDeck autocomplete', () => {
       })
 
       assertType<StyleDeck>({
+        color: {
+          default: null,
+          ':focus': 'red',
+        },
         [themeVar.foo]: {
           default: null,
+          // FIX: autocomplete not working below
           ':focus': 'ipsum',
         },
         '::before': {
@@ -25,6 +30,7 @@ describe('typeof StyleDeck autocomplete', () => {
           },
           [themeVar.foo]: {
             default: null,
+            // FIX: autocomplete not working below
             ':focus': 'ipsum',
           },
         },
@@ -39,3 +45,4 @@ import { describe } from 'vitest'
 import { expect } from 'vitest'
 import { it } from 'vitest'
 import type { StyleDeck } from './types'
+//
