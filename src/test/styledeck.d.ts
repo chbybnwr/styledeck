@@ -1,7 +1,3 @@
-/* eslint-disable @typescript-eslint/consistent-indexed-object-style */
-// oxlint-disable typescript/no-empty-interface typescript/consistent-indexed-object-style
-// oxlint-disable unicorn/require-module-specifiers
-
 export {}
 
 /** */

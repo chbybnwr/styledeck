@@ -177,7 +177,6 @@ describe('type StyleDeck', () => {
     })
   })
 
-  // oxlint-disable-next-line vitest/warn-todo
   it.todo('rejects unknown selector on compiled custom properties', () => {
     expect(() => {
       const themeVar = defineVars({

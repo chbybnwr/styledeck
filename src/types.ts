@@ -1,5 +1,4 @@
 /* eslint-disable @typescript-eslint/no-empty-object-type */
-// oxlint-disable typescript/no-empty-interface typescript/ban-types
 
 export type { AtRule }
 export type { AttributeSelector }
@@ -90,8 +89,6 @@ interface CSSFeatures {
  * @internal
  */
 type SourcedCSSValue<T> = T | readonly T[] | (() => T)
-
-// oxlint-disable typescript/consistent-indexed-object-style
 
 /**
  * @internal

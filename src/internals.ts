@@ -1,5 +1,3 @@
-// oxlint-disable oxc/no-this-in-exported-function
-
 export { mergeAttrs }
 export { mergeClass }
 export { mergeClassName }
@@ -20,7 +18,6 @@ function mergeAttrs(
 
   if (typeof originalClass === 'string') {
     return Object.fromEntries(
-      // oxlint-disable-next-line oxc/no-map-spread
       Object.entries(originalAttrs).flatMap(([key, value]) => {
         if (key === classKey) {
           return [
@@ -40,7 +37,6 @@ function mergeAttrs(
   }
 
   if (typeof compiledClass === 'string' && originalClass != null) {
-    // oxlint-disable-next-line no-console
     console.warn(
       `[styledeck/unapplied-styles] "${compiledClass}": original class value is not a string`,
     )

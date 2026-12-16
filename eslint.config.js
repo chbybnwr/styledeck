@@ -1,6 +1,3 @@
-// oxlint-disable import/max-dependencies
-/* eslint-disable unicorn/no-top-level-side-effects */
-
 export { eslintConfig as default }
 
 void 0
