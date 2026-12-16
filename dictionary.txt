@@ -2,6 +2,8 @@ barebone
 Chabib
 chbybnwr
 csstype
+katex
+micromark
 middot
 styledeck
 stylex
