@@ -77,7 +77,7 @@ describe('type StyleDeck', () => {
           [selector(':focus', ':active')]: null,
         },
       })
-    }).toThrow(expect.any(Error))
+    }).toThrow(expect.any(MacroError))
   })
 
   it('rejects unknown contexts', () => {
@@ -190,7 +190,7 @@ describe('type StyleDeck', () => {
           foo: 'bar',
         },
       })
-    }).toThrow(expect.any(Error))
+    }).toThrow(expect.any(MacroError))
   })
 })
 
@@ -212,6 +212,7 @@ import { defineVars } from '@stylexjs/stylex'
 import { describe } from 'vitest'
 import { expect } from 'vitest'
 import { it } from 'vitest'
+import { MacroError } from './macros.ts'
 import { selector } from './hooks/selector.ts'
 import type { StyleDeck } from './types.ts'
 //

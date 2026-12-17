@@ -1,6 +1,7 @@
 export { apply }
 export { sheet }
 export { macro }
+export { MacroError }
 export type { StylingAttrs }
 
 /**
@@ -64,8 +65,10 @@ const apply: (...styledeck: readonly StyleDeck[]) => StylingAttrs = macro
 const sheet: <T extends StyleDeck[]>(...styledeck: T) => T = macro
 
 function macro(): never {
-  throw new Error('macro was called at runtime')
+  throw new MacroError('macro was called at runtime')
 }
+
+class MacroError extends Error {}
 
 type StylingAttrs = ReturnType<typeof attrs>
 

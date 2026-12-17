@@ -7,7 +7,7 @@ describe('typeof defineStyleDeck', () => {
           foo: 'bar',
         } satisfies StyleDeck),
       )
-    }).toThrow(expect.any(Error))
+    }).toThrow(expect.any(MacroError))
 
     expect(() => {
       assertType<StyleDeck>(
@@ -18,7 +18,7 @@ describe('typeof defineStyleDeck', () => {
           },
         } satisfies StyleDeck),
       )
-    }).toThrow(expect.any(Error))
+    }).toThrow(expect.any(MacroError))
   })
 
   it('rejects unknown pseudo-elements', () => {
@@ -31,7 +31,7 @@ describe('typeof defineStyleDeck', () => {
           },
         } satisfies StyleDeck),
       )
-    }).toThrow(expect.any(Error))
+    }).toThrow(expect.any(MacroError))
   })
 
   it('rejects invalid style values', () => {
@@ -42,7 +42,7 @@ describe('typeof defineStyleDeck', () => {
           // @ts-expect-error
         } satisfies StyleDeck),
       )
-    }).toThrow(expect.any(Error))
+    }).toThrow(expect.any(MacroError))
 
     expect(() => {
       assertType<StyleDeck>(
@@ -51,7 +51,7 @@ describe('typeof defineStyleDeck', () => {
           // @ts-expect-error
         } satisfies StyleDeck),
       )
-    }).toThrow(expect.any(Error))
+    }).toThrow(expect.any(MacroError))
 
     expect(() => {
       assertType<StyleDeck>(
@@ -62,7 +62,7 @@ describe('typeof defineStyleDeck', () => {
           // @ts-expect-error
         } satisfies StyleDeck),
       )
-    }).toThrow(expect.any(Error))
+    }).toThrow(expect.any(MacroError))
   })
 
   it('rejects contextual styles without default value', () => {
@@ -75,7 +75,7 @@ describe('typeof defineStyleDeck', () => {
           // @ts-expect-error
         } satisfies StyleDeck),
       )
-    }).toThrow(expect.any(Error))
+    }).toThrow(expect.any(MacroError))
 
     expect(() => {
       assertType<StyleDeck>(
@@ -89,7 +89,7 @@ describe('typeof defineStyleDeck', () => {
           // @ts-expect-error
         } satisfies StyleDeck),
       )
-    }).toThrow(expect.any(Error))
+    }).toThrow(expect.any(MacroError))
   })
 
   it('rejects null value for non-default context', () => {
@@ -103,7 +103,7 @@ describe('typeof defineStyleDeck', () => {
           // @ts-expect-error
         } satisfies StyleDeck),
       )
-    }).toThrow(expect.any(Error))
+    }).toThrow(expect.any(MacroError))
 
     expect(() => {
       assertType<StyleDeck>(
@@ -115,7 +115,7 @@ describe('typeof defineStyleDeck', () => {
           // @ts-expect-error
         } satisfies StyleDeck),
       )
-    }).toThrow(expect.any(Error))
+    }).toThrow(expect.any(MacroError))
   })
 
   it('rejects invalid selector', () => {
@@ -129,7 +129,7 @@ describe('typeof defineStyleDeck', () => {
           // @ts-expect-error
         } satisfies StyleDeck),
       )
-    }).toThrow(expect.any(Error))
+    }).toThrow(expect.any(MacroError))
   })
 
   it('rejects unknown contexts', () => {
@@ -143,7 +143,7 @@ describe('typeof defineStyleDeck', () => {
           },
         } satisfies StyleDeck),
       )
-    }).toThrow(expect.any(Error))
+    }).toThrow(expect.any(MacroError))
   })
 
   it('rejects unknown pseudo-classes)', () => {
@@ -157,7 +157,7 @@ describe('typeof defineStyleDeck', () => {
           },
         } satisfies StyleDeck),
       )
-    }).toThrow(expect.any(Error))
+    }).toThrow(expect.any(MacroError))
   })
 
   it('rejects unknown at-rules)', () => {
@@ -171,7 +171,7 @@ describe('typeof defineStyleDeck', () => {
           },
         } satisfies StyleDeck),
       )
-    }).toThrow(expect.any(Error))
+    }).toThrow(expect.any(MacroError))
   })
 
   it('rejects closures as arguments', () => {
@@ -184,7 +184,7 @@ describe('typeof defineStyleDeck', () => {
           })) satisfies StyleDeck,
         ),
       )
-    }).toThrow(expect.any(Error))
+    }).toThrow(expect.any(MacroError))
   })
 
   it('rejects properties outside config', () => {
@@ -199,7 +199,7 @@ describe('typeof defineStyleDeck', () => {
           backgroundColor: 'red',
         } satisfies StyleDeck),
       )
-    }).toThrow(expect.any(Error))
+    }).toThrow(expect.any(MacroError))
 
     expect(() => {
       assertType<
@@ -214,7 +214,7 @@ describe('typeof defineStyleDeck', () => {
           },
         ] satisfies StyleDeck),
       )
-    }).toThrow(expect.any(Error))
+    }).toThrow(expect.any(MacroError))
 
     const styledeck: StyleDeck<{
       backgroundColor?: string
@@ -229,7 +229,7 @@ describe('typeof defineStyleDeck', () => {
         // @ts-expect-error
         defineStyleDeck(styledeck satisfies StyleDeck),
       )
-    }).toThrow(expect.any(Error))
+    }).toThrow(expect.any(MacroError))
 
     expect(() => {
       assertType<
@@ -246,7 +246,7 @@ describe('typeof defineStyleDeck', () => {
           },
         } satisfies StyleDeck),
       )
-    }).toThrow(expect.any(Error))
+    }).toThrow(expect.any(MacroError))
   })
 })
 
@@ -255,6 +255,7 @@ import { defineStyleDeck } from './styledeck.ts'
 import { describe } from 'vitest'
 import { expect } from 'vitest'
 import { it } from 'vitest'
+import { MacroError } from './macros.ts'
 import { selector } from './hooks/selector.ts'
 import type { StyleDeck } from './types.ts'
 //

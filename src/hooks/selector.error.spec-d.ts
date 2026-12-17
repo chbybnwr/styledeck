@@ -5,7 +5,7 @@ describe('typeof selector', () => {
         // @ts-expect-error
         selector(),
       )
-    }).toThrow(expect.any(Error))
+    }).toThrow(expect.any(MacroError))
   })
 
   it('rejects unknown selector', () => {
@@ -17,7 +17,7 @@ describe('typeof selector', () => {
           'foo',
         ),
       )
-    }).toThrow(expect.any(Error))
+    }).toThrow(expect.any(MacroError))
   })
 })
 
@@ -28,5 +28,6 @@ import type { CSSHook } from '../types'
 import { describe } from 'vitest'
 import { expect } from 'vitest'
 import { it } from 'vitest'
+import { MacroError } from '../macros'
 import { selector } from './selector'
 //

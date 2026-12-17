@@ -14,7 +14,7 @@ describe('typeof apply', () => {
           foo: 'bar',
         },
       })
-    }).toThrow(expect.any(Error))
+    }).toThrow(expect.any(MacroError))
   })
 
   it('rejects unknown pseudo-elements', () => {
@@ -25,7 +25,7 @@ describe('typeof apply', () => {
           color: 'red',
         },
       })
-    }).toThrow(expect.any(Error))
+    }).toThrow(expect.any(MacroError))
   })
 
   it('rejects invalid style values', () => {
@@ -46,7 +46,7 @@ describe('typeof apply', () => {
           default: 'foo',
         },
       })
-    }).toThrow(expect.any(Error))
+    }).toThrow(expect.any(MacroError))
   })
 
   it('rejects contextual styles without default value', () => {
@@ -74,7 +74,7 @@ describe('typeof apply', () => {
           ':focus': 'red',
         }),
       })
-    }).toThrow(expect.any(Error))
+    }).toThrow(expect.any(MacroError))
   })
 
   it('rejects unknown contexts', () => {
@@ -86,7 +86,7 @@ describe('typeof apply', () => {
           foo: 'bar',
         },
       })
-    }).toThrow(expect.any(Error))
+    }).toThrow(expect.any(MacroError))
   })
 
   it('rejects unknown pseudo-elements)', () => {
@@ -98,7 +98,7 @@ describe('typeof apply', () => {
           ':foo': 'bar',
         },
       })
-    }).toThrow(expect.any(Error))
+    }).toThrow(expect.any(MacroError))
   })
 
   it('rejects unknown at-rules)', () => {
@@ -110,7 +110,7 @@ describe('typeof apply', () => {
           '@foo': 'bar',
         },
       })
-    }).toThrow(expect.any(Error))
+    }).toThrow(expect.any(MacroError))
   })
 
   it('rejects closures as arguments', () => {
@@ -121,7 +121,7 @@ describe('typeof apply', () => {
           color: 'red',
         }),
       )
-    }).toThrow(expect.any(Error))
+    }).toThrow(expect.any(MacroError))
   })
 })
 
@@ -129,4 +129,5 @@ import { apply } from './macros.ts'
 import { describe } from 'vitest'
 import { expect } from 'vitest'
 import { it } from 'vitest'
+import { MacroError } from './macros.ts'
 //
