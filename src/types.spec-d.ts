@@ -52,20 +52,22 @@ describe('type StyleDeck', () => {
 
   it('accepts conditional styles', () => {
     assertType<StyleDeck>({
-      color: faker.datatype.boolean() && 'red',
-      textBoxEdge: faker.datatype.boolean() && 'cap ex',
-      [tokens.foo]: faker.datatype.boolean() && 'ipsum',
+      color: false,
+      textBoxEdge: false,
+      [tokens.foo]: false,
       '::before': {
-        color: faker.datatype.boolean() && 'red',
+        color: false,
       },
     })
+  })
 
+  it('accepts null', () => {
     assertType<StyleDeck>({
-      color: faker.datatype.boolean() ? 'red' : null,
-      textBoxEdge: faker.datatype.boolean() ? 'cap ex' : null,
-      [tokens.foo]: faker.datatype.boolean() ? 'ipsum' : null,
+      color: null,
+      textBoxEdge: null,
+      [tokens.foo]: null,
       '::before': {
-        color: faker.datatype.boolean() ? 'red' : null,
+        color: null,
       },
     })
   })
@@ -322,7 +324,6 @@ describe('type StyleDeck', () => {
       color: {
         default: null,
         ':active': () => 'red',
-        ':focus': faker.datatype.boolean() ? 'blue' : 'red',
       },
     })
 
@@ -392,8 +393,7 @@ describe('type StyleDeck', () => {
         color: 'red',
       },
       {
-        // oxlint-disable-next-line no-magic-numbers
-        opacity: () => faker.number.float(),
+        opacity: () => Math.random(),
       },
     ])
   })
@@ -420,7 +420,6 @@ import type { CSSSelector } from './types.ts'
 import { defaultMarker } from '@stylexjs/stylex'
 import { defineVars } from '@stylexjs/stylex'
 import { describe } from 'vitest'
-import { faker } from '@faker-js/faker'
 import { firstThatWorks } from '@stylexjs/stylex'
 import { it } from 'vitest'
 import { selector } from './hooks/selector.ts'

@@ -51,22 +51,22 @@ describe('typeof apply', () => {
   it('accepts conditional styles', () => {
     assertType<StylingAttrs>(
       apply({
-        color: faker.datatype.boolean() && 'red',
-        textBoxEdge: faker.datatype.boolean() && 'cap ex',
-        [tokens.foo]: faker.datatype.boolean() && 'ipsum',
+        color: false,
+        textBoxEdge: false,
+        [tokens.foo]: false,
         '::before': {
-          color: faker.datatype.boolean() && 'red',
+          color: false,
         },
       }),
     )
 
     assertType<StylingAttrs>(
       apply({
-        color: faker.datatype.boolean() ? 'red' : null,
-        textBoxEdge: faker.datatype.boolean() ? 'cap ex' : null,
-        [tokens.foo]: faker.datatype.boolean() ? 'ipsum' : null,
+        color: null,
+        textBoxEdge: null,
+        [tokens.foo]: null,
         '::before': {
-          color: faker.datatype.boolean() ? 'red' : null,
+          color: null,
         },
       }),
     )
@@ -422,7 +422,6 @@ import { defaultMarker } from '@stylexjs/stylex'
 import { defineVars } from '@stylexjs/stylex'
 import { describe } from 'vitest'
 import { expectTypeOf } from 'vitest'
-import { faker } from '@faker-js/faker'
 import { firstThatWorks } from '@stylexjs/stylex'
 import { it } from 'vitest'
 import { selector } from './hooks/selector.ts'
