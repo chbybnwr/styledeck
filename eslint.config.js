@@ -1,12 +1,12 @@
 export { eslintConfig as default }
 
-void 0
+/** */
 
 configDotenv({
   quiet: true,
 })
 
-const isQuickMode = process.env['ESLINT_QUICK_MODE'] === 'on'
+const isFullSuite = process.env['ESLINT_FULL_SUITE'] !== 'false'
 
 const eslintConfig = defineConfig([
   globalIgnores([
@@ -16,6 +16,12 @@ const eslintConfig = defineConfig([
     '**/lib/**',
     '**/temp/**',
   ]),
+
+  {
+    linterOptions: {
+      reportUnusedDisableDirectives: isFullSuite && 'warn',
+    },
+  },
 
   {
     name: 'builtin-globals',
@@ -61,7 +67,6 @@ const eslintConfig = defineConfig([
       //
     ],
     rules: {
-      // '@typescript-eslint/consistent-type-exports': 'warn',
       '@typescript-eslint/no-unused-vars': [
         'warn',
         {
@@ -71,10 +76,9 @@ const eslintConfig = defineConfig([
     },
   },
 
-  isQuickMode
-    ? {}
-    : {
-        name: 'ts-checked',
+  isFullSuite
+    ? {
+        name: 'ts-type-checked',
         files: ['**/*.?(c|m)[jt]s?(x)'],
         extends: [
           tslintConfigs.strictTypeCheckedOnly,
@@ -94,7 +98,8 @@ const eslintConfig = defineConfig([
             },
           ],
         },
-      },
+      }
+    : {},
 
   {
     name: 'import-x',
@@ -102,12 +107,10 @@ const eslintConfig = defineConfig([
     extends: [importXPlugin.flatConfigs.recommended],
     rules: {
       'import-x/no-duplicates': 'off',
-      ...(isQuickMode && {
-        'import-x/default': 'off',
-        'import-x/namespace': 'off',
-        'import-x/no-named-as-default-member': 'off',
-        'import-x/no-named-as-default': 'off',
-      }),
+      'import-x/default': 'off',
+      'import-x/namespace': 'off',
+      'import-x/no-named-as-default-member': 'off',
+      'import-x/no-named-as-default': 'off',
     },
   },
 
@@ -156,6 +159,7 @@ const eslintConfig = defineConfig([
             /arg(?<plural_suffix>s)?/iu,
             /attr(?<plural_suffix>s)?/iu,
             /prop(?<plural_suffix>s)?/iu,
+            /env/iu,
             //
           ],
         },
@@ -174,20 +178,16 @@ const eslintConfig = defineConfig([
     },
     settings: {
       vitest: {
-        typecheck: !isQuickMode,
+        typecheck: isFullSuite,
       },
     },
     rules: {
       'vitest/consistent-test-filename': [
         'warn',
-        {
-          pattern: '.*.spec(-d)?.ts(x)?$',
-        },
+        { pattern: '.*.spec(-d)?.ts(x)?$' },
       ],
-      ...(isQuickMode && {
-        'vitest/expect-expect': 'off',
-        'vitest/valid-title': 'off',
-      }),
+      'vitest/expect-expect': 'off',
+      'vitest/valid-title': 'off',
     },
   },
 
@@ -270,6 +270,8 @@ const eslintConfig = defineConfig([
   prettierConfig,
 ])
 
+void 0
+
 import { configDotenv } from 'dotenv'
 import { createNodeResolver } from 'eslint-plugin-import-x'
 import { createTypeScriptImportResolver } from 'eslint-import-resolver-typescript'
@@ -284,8 +286,7 @@ import nodePlugin from 'eslint-plugin-n'
 import prettierConfig from 'eslint-config-prettier/flat'
 import stylisticPlugin from '@stylistic/eslint-plugin'
 import { configs as tslintConfigs } from 'typescript-eslint'
-// oxlint-disable-next-line import/no-namespace
-import * as tslintParser from '@typescript-eslint/parser'
+import { parser as tslintParser } from 'typescript-eslint'
 import unicornPlugin from 'eslint-plugin-unicorn'
 import vitestPlugin from '@vitest/eslint-plugin'
 import xPlugin from '@txe/eslint-plugin-x'
