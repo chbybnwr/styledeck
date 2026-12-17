@@ -4,10 +4,9 @@
 
 ```ts
 
-import type { defaultMarker } from '@stylexjs/stylex';
-import type { defineMarker } from '@stylexjs/stylex';
 import type { InlineStyles } from '@stylexjs/stylex';
 import type { StyleXClassNameFor } from '@stylexjs/stylex';
+import type { StyleXMarker } from '@stylexjs/stylex';
 import type { Theme } from '@stylexjs/stylex';
 import type { VarGroup } from '@stylexjs/stylex';
 
@@ -69,7 +68,7 @@ export interface ~CompiledCSSValue<K, V> {
 }
 
 // @internal (undocumented)
-export type ~CreateAncestryHook = (marker: ReturnType<typeof defaultMarker> | ReturnType<typeof defineMarker>, ...selectors: ~CSSSelector[]) => ~CSSHook;
+export type ~CreateAncestryHook = (marker: StyleXMarker, ...selectors: ~CSSSelector[]) => ~CSSHook;
 
 // @internal (undocumented)
 export const ~CSS_HOOK: unique symbol;
