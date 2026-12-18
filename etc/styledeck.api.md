@@ -25,10 +25,16 @@ export interface CSSProperties {
 }
 
 // @public (undocumented)
+export const defineCustomProperties: <T extends ~Constructor>(constructor: T) => ~CustomProperties<T>;
+
+// @public (undocumented)
 export const defineStyleDeck: <const T extends StyleDeck>(styleDeck: T) => T;
 
 // @public (undocumented)
 export const descendant: ~CreateAncestryHook;
+
+// @public (undocumented)
+export const property: (definition: ~PropertyDefinition) => <T extends symbol>(target: unknown, context: ClassFieldDecoratorContext<~Constructor, T>) => (value: T) => T;
 
 // @public (undocumented)
 export const selector: (selector: ~CSSSelector, ...selectors: ~CSSSelector[]) => ~CSSHook;
@@ -68,6 +74,9 @@ export interface ~CompiledCSSValue<K, V> {
 }
 
 // @internal (undocumented)
+export type ~Constructor = new (...args: never[]) => unknown;
+
+// @internal (undocumented)
 export type ~CreateAncestryHook = (marker: StyleXMarker, ...selectors: ~CSSSelector[]) => ~CSSHook;
 
 // @internal (undocumented)
@@ -80,6 +89,9 @@ export type ~CSSHook = symbol & {
 
 // @internal (undocumented)
 export type ~CSSSelector = ~AttributeSelector | ~PseudoClass;
+
+// @internal (undocumented)
+export type ~CustomProperties<T extends ~Constructor> = Omit<T, 'prototype'>;
 
 // @internal (undocumented)
 export type ~HookedCSSValue<T> = ({
@@ -169,6 +181,20 @@ export interface ~NonApplicableStringProperties {
     // @deprecated (undocumented)
     valueOf?: unknown;
 }
+
+// @internal (undocumented)
+export type ~PropertyDefinition = {
+    syntax: '*';
+    inherits: boolean;
+    initialValue?: string | number;
+} | {
+    syntax: ~PropertySyntax;
+    inherits: boolean;
+    initialValue: string | number;
+};
+
+// @internal (undocumented)
+export type ~PropertySyntax = '<angle>' | '<color>' | '<custom-ident>' | '<image>' | '<integer>' | '<length>' | '<length-percentage>' | '<number>' | '<percentage>' | '<resolution>' | '<string>' | '<time>' | '<transform-function>' | '<transform-list>' | '<url>' | (string & {});
 
 // @internal (undocumented)
 export type ~PseudoClass = CSSFeatures extends {

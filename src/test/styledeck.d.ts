@@ -1,10 +1,10 @@
 export {}
-
 /** */
 
 declare module 'styledeck' {
   interface CSSProperties extends CommonProperties {
     [key: StyleXVar<unknown>]: unknown
+    [customProps.boxShadowColor]?: string
   }
 
   interface CSSFeatures {
@@ -76,9 +76,11 @@ type ParameterizedPseudoElement =
   | '::view-transition-new'
   | '::view-transition-old'
 
+void 0
 import type { AtRules as CommonAtRule } from 'csstype'
 import type { HtmlAttributes as CommonAttributeSelector } from 'csstype'
 import type { Properties as CommonProperties } from 'csstype'
 import type { Pseudos as CommonPseudo } from 'csstype'
+import type { customProps } from './custom-properties.stylex'
 import type { StyleXVar } from '@stylexjs/stylex'
 //
