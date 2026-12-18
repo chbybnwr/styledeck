@@ -2,7 +2,6 @@ export { mergeAttrs }
 export { mergeClass }
 export { mergeClassName }
 export { mergeProps }
-export { toAttrs }
 /** */
 
 /**
@@ -90,33 +89,5 @@ function mergeClassName(
   return mergeClass(originalClass, compiledProps, 'className')
 }
 
-/**
- * @internal
- */
-function toAttrs(
-  this: unknown,
-  // eslint-disable-next-line @typescript-eslint/no-explicit-any
-  ...styles: any[]
-): Record<string, unknown> {
-  const { className, style, ...restProps } = toProps.apply(this, styles)
-
-  return {
-    /* v8 ignore start -- @preserve */
-    ...(className != null && {
-      class: className,
-    }),
-    /* v8 ignore stop -- @preserve */
-
-    ...(style != null && {
-      style: Object.entries(style)
-        .map(([key, value]) => `${key}:${value.toString()}`)
-        .join(';'),
-    }),
-
-    ...restProps,
-  }
-}
-
 void 0
-import { props as toProps } from '@stylexjs/stylex'
 //

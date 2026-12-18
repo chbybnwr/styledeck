@@ -35,7 +35,6 @@ export {
   type STYLE_CONFIG as '~STYLE_CONFIG',
   type StyleCard as '~StyleCard',
   type StyleConfig as '~StyleConfig',
-  toAttrs as '~toAttrs',
 }
 /** */
 
@@ -76,5 +75,4 @@ import type { STYLE_CONFIG } from './types'
 import type { StyleCard } from './types'
 import type { StyleConfig } from './types'
 import type { StyleDeck } from './types'
-import { toAttrs } from './internals'
 //
