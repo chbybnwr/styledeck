@@ -125,6 +125,7 @@ describe('typeof apply', () => {
   })
 })
 
+void 0
 import { apply } from './macros.ts'
 import { describe } from 'vitest'
 import { expect } from 'vitest'

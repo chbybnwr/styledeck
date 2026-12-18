@@ -44,6 +44,7 @@ describe('custom properties', () => {
   })
 })
 
+void 0
 import { assertType } from 'vitest'
 import { defineCustomProperties } from './custom-properties.ts'
 import { describe } from 'vitest'

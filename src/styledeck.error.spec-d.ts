@@ -250,6 +250,7 @@ describe('typeof defineStyleDeck', () => {
   })
 })
 
+void 0
 import { assertType } from 'vitest'
 import { defineStyleDeck } from './styledeck.ts'
 import { describe } from 'vitest'

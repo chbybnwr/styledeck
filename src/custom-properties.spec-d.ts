@@ -38,6 +38,7 @@ describe('custom properties', () => {
   })
 })
 
+void 0
 import { assertType } from 'vitest'
 import { customProps } from './test/custom-properties.stylex.ts'
 import { defineStyleDeck } from './styledeck.ts'

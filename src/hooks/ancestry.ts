@@ -39,6 +39,7 @@ type CreateAncestryHook = (
   ...selectors: CSSSelector[]
 ) => CSSHook
 
+void 0
 import type { CSSHook } from '../types'
 import type { CSSSelector } from '../types'
 import { macro } from '../macros'

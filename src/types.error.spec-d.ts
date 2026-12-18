@@ -206,6 +206,7 @@ describe('type SimpleSelector', () => {
   })
 })
 
+void 0
 import { assertType } from 'vitest'
 import type { CSSSelector } from './types.ts'
 import { defineVars } from '@stylexjs/stylex'

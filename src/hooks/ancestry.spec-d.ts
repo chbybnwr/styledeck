@@ -41,7 +41,6 @@ describe('typeof CreateAncestryHook', () => {
 })
 
 void 0
-
 import { ancestor } from './ancestry'
 import { anySibling } from './ancestry'
 import { assertType } from 'vitest'

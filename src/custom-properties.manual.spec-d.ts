@@ -49,6 +49,7 @@ describe('typeof StyleDeck autocomplete', () => {
   })
 })
 
+void 0
 import { assertType } from 'vitest'
 import { defineCustomProperties } from './custom-properties'
 import { describe } from 'vitest'

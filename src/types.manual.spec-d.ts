@@ -39,6 +39,7 @@ describe('typeof StyleDeck autocomplete', () => {
   })
 })
 
+void 0
 import { assertType } from 'vitest'
 import { defineVars } from '@stylexjs/stylex'
 import { describe } from 'vitest'

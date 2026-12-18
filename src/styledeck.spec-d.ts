@@ -464,6 +464,7 @@ describe('typeof defineStyleDeck', () => {
   })
 })
 
+void 0
 import { ancestor } from './hooks/ancestry.ts'
 import { assertType } from 'vitest'
 import { create } from '@stylexjs/stylex'

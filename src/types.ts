@@ -243,6 +243,7 @@ interface NonApplicableStringProperties {
   valueOf?: unknown
 }
 
+void 0
 import type { InlineStyles } from '@stylexjs/stylex'
 import type { StyleXClassNameFor } from '@stylexjs/stylex'
 import type { Theme } from '@stylexjs/stylex'

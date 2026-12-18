@@ -117,5 +117,6 @@ function toAttrs(
   }
 }
 
+void 0
 import { props as toProps } from '@stylexjs/stylex'
 //

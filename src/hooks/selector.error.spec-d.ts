@@ -22,7 +22,6 @@ describe('typeof selector', () => {
 })
 
 void 0
-
 import { assertType } from 'vitest'
 import type { CSSHook } from '../types'
 import { describe } from 'vitest'

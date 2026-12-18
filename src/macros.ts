@@ -73,6 +73,7 @@ class MacroError extends Error {}
 
 type StylingAttrs = ReturnType<typeof attrs>
 
+void 0
 import type { attrs } from '@stylexjs/stylex'
 import type { StyleDeck } from './types.ts'
 //

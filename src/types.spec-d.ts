@@ -413,6 +413,7 @@ describe('type SimpleSelector', () => {
   })
 })
 
+void 0
 import { assertType } from 'vitest'
 import { create } from '@stylexjs/stylex'
 import { createTheme } from '@stylexjs/stylex'

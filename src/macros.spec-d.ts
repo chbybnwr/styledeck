@@ -414,6 +414,7 @@ describe('typeof sheet', () => {
   })
 })
 
+void 0
 import { ancestor } from './hooks/ancestry.ts'
 import { apply } from './macros.ts'
 import { assertType } from 'vitest'
