@@ -9,8 +9,8 @@ describe('typeof StyleDeck autocomplete', () => {
     )
 
     expect(() => {
-      const themeVar = defineVars({
-        foo: 'bar',
+      const theme = defineVars({
+        primary: 'bar',
       })
 
       assertType<StyleDeck>({
@@ -18,7 +18,7 @@ describe('typeof StyleDeck autocomplete', () => {
           default: null,
           ':focus': 'red',
         },
-        [themeVar.foo]: {
+        [theme.primary]: {
           default: null,
           // FIX: autocomplete not working below
           ':focus': 'ipsum',
@@ -28,7 +28,7 @@ describe('typeof StyleDeck autocomplete', () => {
             default: null,
             ':focus': 'red',
           },
-          [themeVar.foo]: {
+          [theme.primary]: {
             default: null,
             // FIX: autocomplete not working below
             ':focus': 'ipsum',
