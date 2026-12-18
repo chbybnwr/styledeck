@@ -3,6 +3,7 @@ export { sheet }
 export { macro }
 export { MacroError }
 export type { StylingAttrs }
+/** */
 
 /**
  * Apply styles as props `{ className, style }`, or attrs `{ class, style }`.

@@ -3,8 +3,8 @@ export { anySibling }
 export { descendant }
 export { siblingAfter }
 export { siblingBefore }
-
 export type { CreateAncestryHook }
+/** */
 
 /**
  * @public
