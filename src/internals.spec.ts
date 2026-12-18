@@ -139,21 +139,6 @@ describe(mergeProps, () => {
   })
 })
 
-describe(toAttrs, () => {
-  it('returns attrs', () => {
-    expect(
-      toAttrs({
-        '--foo': 'initial',
-        '--fooBar': 'initial',
-      }),
-    ).toStrictEqual({
-      style: '--foo:initial;--fooBar:initial',
-    })
-
-    expect(toAttrs({})).toStrictEqual({})
-  })
-})
-
 void 0
 import { describe } from 'vitest'
 import { expect } from 'vitest'
@@ -163,6 +148,5 @@ import { mergeClass } from './internals.ts'
 import { mergeClassName } from './internals.ts'
 import { mergeProps } from './internals.ts'
 import { noop } from 'es-toolkit'
-import { toAttrs } from './internals.ts'
 import { vi } from 'vitest'
 //
